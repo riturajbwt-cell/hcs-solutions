@@ -1,26 +1,130 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist), Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --color-ink: #101e22;
+  --color-night: #09191d;
+  --color-deep: #123037;
+  --color-muted: #506166;
+  --color-line: #dce5e2;
+  --color-forest: #184a41;
+  --color-paper: #f4f7f4;
+  --color-jade: #006d60;
+  --color-mint: #65e7ca;
+  --color-mint-light: #dcf5ed;
+  --animate-fade: fade 320ms ease-out both;
+  --animate-hero-opening: hero-opening 1060ms cubic-bezier(.22, 1, .36, 1) both;
+  --animate-hero-wipe-forward: hero-wipe-forward 940ms cubic-bezier(.74, 0, .18, 1) both;
+  --animate-hero-wipe-backward: hero-wipe-backward 940ms cubic-bezier(.74, 0, .18, 1) both;
+  --animate-hero-settle: hero-settle 1240ms cubic-bezier(.22, .7, .29, 1) both;
+  --animate-hero-title: hero-title 710ms cubic-bezier(.19, 1, .22, 1) both;
+  --animate-hero-detail: hero-detail 640ms cubic-bezier(.22, .78, .28, 1) both;
+  --animate-hero-copy-out: hero-copy-out 180ms cubic-bezier(.42, 0, .74, .33) both;
+  --animate-hero-progress: hero-progress 5000ms linear both;
+  --animate-product-copy-out: product-copy-out 180ms cubic-bezier(.42, 0, .74, .33) both;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes hero-opening {
+  from { opacity: .8; clip-path: inset(0 0 82% round 8px); }
+  to { opacity: 1; clip-path: inset(0 round 8px); }
+}
+
+@keyframes hero-wipe-forward {
+  from { clip-path: polygon(109% 0, 109% 0, 109% 100%, 100% 100%); }
+  to { clip-path: polygon(0 0, 109% 0, 109% 100%, -9% 100%); }
+}
+
+@keyframes hero-wipe-backward {
+  from { clip-path: polygon(-9% 0, 0 0, -9% 100%, -9% 100%); }
+  to { clip-path: polygon(-9% 0, 100% 0, 109% 100%, -9% 100%); }
+}
+
+@keyframes hero-settle {
+  from { transform: translateX(var(--hero-image-shift, 0%)) scale(1.072); }
+  to { transform: translateX(0) scale(1); }
+}
+
+@keyframes hero-title {
+  from { opacity: 0; transform: translateY(105%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-detail {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-copy-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-32%); }
+}
+
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes product-copy-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-10px); }
+}
+
+@utility section-reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-reveal-state="waiting"]:not(:has(:focus-visible)) {
+      opacity: 0;
+    }
+
+    &[data-reveal-state="entered"]:not(:has(:focus-visible)) {
+      animation: section-copy-reveal 780ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms) both;
+    }
+
+    &[data-reveal-state="entered"][data-reveal="copy"]:not(:has(:focus-visible)) > * {
+      animation: section-copy-rise 780ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms) both;
+    }
+
+    &[data-reveal-state="entered"][data-reveal="photo"] {
+      animation: none;
+    }
+
+    &[data-reveal-state="entered"][data-reveal="photo"] > [data-reveal-mask] {
+      animation: section-photo-reveal 1040ms cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    &[data-reveal-direction="up"][data-reveal="photo"] > [data-reveal-mask] {
+      --section-photo-start: 88% 0 0;
+    }
+
+    &[data-reveal-state="entered"][data-reveal="photo"] img {
+      animation: section-photo-settle 1120ms cubic-bezier(.22, 1, .36, 1) both;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes section-copy-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes section-copy-rise {
+  from { transform: translateY(26px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes section-photo-reveal {
+  from { opacity: .9; clip-path: inset(var(--section-photo-start, 0 0 88%) round 8px); }
+  to { opacity: 1; clip-path: inset(0 round 8px); }
+}
+
+@keyframes section-photo-settle {
+  from { transform: scale(1.065); }
+  to { transform: scale(1); }
 }
