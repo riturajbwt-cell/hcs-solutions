@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { aboutLinks, contact, productGroups, solutions } from "./site-content";
+import { MobileNavigation } from "./mobile-navigation";
+import { aboutLinks, productGroups, solutions } from "./site-content";
 
 const dropdowns = {
   about: { label: "About Us", links: aboutLinks },
@@ -52,21 +53,16 @@ function DropdownLinks({ name, close }: { name: MenuName; close: () => void }) {
 
 export function SiteHeader() {
   const [desktopMenu, setDesktopMenu] = useState<MenuName | null>(null);
-  const [mobileMenu, setMobileMenu] = useState(false);
-  const [mobileGroup, setMobileGroup] = useState<MenuName | null>(null);
   const header = useRef<HTMLElement>(null);
-  const mobileTrigger = useRef<HTMLButtonElement>(null);
   const hoverClose = useRef<number | undefined>(undefined);
 
   function close() {
     window.clearTimeout(hoverClose.current);
     setDesktopMenu(null);
-    setMobileMenu(false);
-    setMobileGroup(null);
   }
 
   useEffect(() => {
-    if (!desktopMenu && !mobileMenu) return;
+    if (!desktopMenu) return;
 
     const wideScreen = window.matchMedia("(min-width: 64rem)");
 
@@ -76,11 +72,7 @@ export function SiteHeader() {
 
     function dismissWithEscape(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
-      if (wideScreen.matches && desktopMenu) {
-        document.getElementById(`nav-${desktopMenu}`)?.focus();
-      } else {
-        mobileTrigger.current?.focus();
-      }
+      document.getElementById(`nav-${desktopMenu}`)?.focus();
       close();
     }
 
@@ -92,7 +84,7 @@ export function SiteHeader() {
       document.removeEventListener("keydown", dismissWithEscape);
       wideScreen.removeEventListener("change", close);
     };
-  }, [desktopMenu, mobileMenu]);
+  }, [desktopMenu]);
 
   useEffect(() => () => window.clearTimeout(hoverClose.current), []);
 
@@ -179,56 +171,8 @@ export function SiteHeader() {
           <a href="#contact" onClick={close} className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2.5 rounded-full bg-forest px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#286258] sm:gap-4 sm:px-4.5 lg:min-h-10.5 lg:text-[13px]">
             Get a quote <ArrowUpRight aria-hidden="true" className="size-3.5 text-[#c2efe1] sm:size-4" strokeWidth={1.65} />
           </a>
-          <button
-            ref={mobileTrigger}
-            type="button"
-            aria-expanded={mobileMenu}
-            aria-controls="mobile-navigation"
-            aria-label={mobileMenu ? "Close navigation" : "Open navigation"}
-            onClick={() => {
-              if (mobileMenu) close();
-              else setMobileMenu(true);
-            }}
-            className="grid size-10 cursor-pointer place-items-center rounded-full border border-[#dce4da] text-forest hover:bg-paper lg:hidden"
-          >
-            {mobileMenu ? <X aria-hidden="true" className="size-5" strokeWidth={1.65} /> : <Menu aria-hidden="true" className="size-5" strokeWidth={1.65} />}
-          </button>
+          <MobileNavigation />
         </div>
-
-        <nav
-          id="mobile-navigation"
-          aria-label="Mobile navigation"
-          hidden={!mobileMenu}
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh_-_var(--site-header-height))] overflow-y-auto overscroll-contain border-t border-[#dce4da] bg-white px-5 pt-2 pb-5 shadow-[0_16px_32px_-16px_#17252333] sm:px-8 lg:hidden"
-        >
-          <Link href="/" aria-current="page" onClick={close} className="block border-b border-[#e5e3da] py-3.5 text-lg font-medium tracking-tight text-forest">Home</Link>
-          {menuNames.map((name) => {
-            const { label } = dropdowns[name];
-            const expanded = mobileGroup === name;
-            return (
-              <div key={name} className="border-b border-[#e5e3da]">
-                <button
-                  type="button"
-                  aria-expanded={expanded}
-                  aria-controls={`mobile-${name}`}
-                  onClick={() => setMobileGroup(expanded ? null : name)}
-                  className="flex w-full cursor-pointer items-center justify-between py-3.5 text-left text-lg font-medium tracking-tight"
-                >
-                  {label}
-                  <ChevronDown aria-hidden="true" className={`size-4 text-forest ${expanded ? "rotate-180" : ""}`} strokeWidth={1.65} />
-                </button>
-                <div id={`mobile-${name}`} hidden={!expanded} className="pb-4 pl-2">
-                  <DropdownLinks name={name} close={close} />
-                </div>
-              </div>
-            );
-          })}
-          <a href="#blogs" onClick={close} className="block border-b border-[#e5e3da] py-3.5 text-lg font-medium tracking-tight">Blogs</a>
-          <a href="#contact" onClick={close} className="block border-b border-[#e5e3da] py-3.5 text-lg font-medium tracking-tight">Contact Us</a>
-          <a href={contact.phoneHref} className="mt-4 inline-flex min-h-9 items-center gap-2 text-sm font-medium text-forest">
-            <Phone aria-hidden="true" className="size-4" strokeWidth={1.65} /> {contact.phone}
-          </a>
-        </nav>
       </div>
     </header>
   );

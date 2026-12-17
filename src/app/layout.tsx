@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${geist.variable} antialiased motion-safe:scroll-smooth`}>
+    <html lang="en-IN" className={`${geist.variable} antialiased has-[#mobile-navigation:modal]:overflow-hidden motion-safe:scroll-smooth`}>
       <body className="min-h-screen bg-white font-sans text-ink [--site-header-height:4.25rem] selection:bg-mint selection:text-night lg:[--site-header-height:4.75rem]">
         <span id="top" tabIndex={-1} className="absolute top-0 size-px focus:outline-none" />
         <a

@@ -16,6 +16,7 @@
   --color-mint: #65e7ca;
   --color-mint-light: #dcf5ed;
   --animate-fade: fade 320ms ease-out both;
+  --animate-menu-page: menu-page 280ms cubic-bezier(.22, 1, .36, 1) both;
   --animate-hero-opening: hero-opening 1060ms cubic-bezier(.22, 1, .36, 1) both;
   --animate-hero-wipe-forward: hero-wipe-forward 940ms cubic-bezier(.74, 0, .18, 1) both;
   --animate-hero-wipe-backward: hero-wipe-backward 940ms cubic-bezier(.74, 0, .18, 1) both;
@@ -30,6 +31,11 @@
 @keyframes fade {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+@keyframes menu-page {
+  from { opacity: 0; translate: var(--menu-offset, 16px) 0; }
+  to { opacity: 1; translate: 0 0; }
 }
 
 @keyframes hero-opening {
