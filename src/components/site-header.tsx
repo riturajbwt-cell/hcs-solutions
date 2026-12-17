@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { MobileNavigation } from "./mobile-navigation";
+import { QuoteDialog, quoteDialogId } from "./quote-dialog";
 import { aboutLinks, productGroups, solutions } from "./site-content";
 
 const dropdowns = {
@@ -54,11 +55,17 @@ function DropdownLinks({ name, close }: { name: MenuName; close: () => void }) {
 export function SiteHeader() {
   const [desktopMenu, setDesktopMenu] = useState<MenuName | null>(null);
   const header = useRef<HTMLElement>(null);
+  const quoteDialog = useRef<HTMLDialogElement>(null);
   const hoverClose = useRef<number | undefined>(undefined);
 
   function close() {
     window.clearTimeout(hoverClose.current);
     setDesktopMenu(null);
+  }
+
+  function openQuote() {
+    close();
+    if (quoteDialog.current && !quoteDialog.current.open) quoteDialog.current.showModal();
   }
 
   useEffect(() => {
@@ -96,15 +103,15 @@ export function SiteHeader() {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
       }}
     >
-      <div className="relative mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-10">
+      <div className="relative mx-auto flex h-full max-w-7xl items-center justify-between gap-2 px-5 sm:gap-4 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-10">
         <Link href="/" onClick={close} className="w-fit shrink-0">
           <Image
             src="/logo.png"
             alt="HCS Solutions home"
             width={1930}
             height={815}
-            sizes="(min-width: 1024px) 136px, 116px"
-            className="h-auto w-[116px] mix-blend-multiply lg:w-[136px]"
+            sizes="(min-width: 1024px) 136px, (min-width: 370px) 116px, 100px"
+            className="h-auto w-[100px] mix-blend-multiply min-[370px]:w-[116px] lg:w-[136px]"
           />
         </Link>
 
@@ -168,12 +175,17 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center justify-self-end gap-2 sm:gap-3">
-          <a href="#contact" onClick={close} className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2.5 rounded-full bg-forest px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#286258] sm:gap-4 sm:px-4.5 lg:min-h-10.5 lg:text-[13px]">
-            Get a quote <ArrowUpRight aria-hidden="true" className="size-3.5 text-[#c2efe1] sm:size-4" strokeWidth={1.65} />
-          </a>
-          <MobileNavigation />
+          <button type="button" aria-haspopup="dialog" aria-controls={quoteDialogId} onClick={openQuote} className="group/quote relative isolate inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 overflow-hidden rounded-full border border-forest/20 bg-forest py-1.5 pr-1.5 pl-3.5 text-xs font-semibold whitespace-nowrap text-white shadow-[0_4px_12px_-4px_#184a415c] transition-[background-color,color,box-shadow,scale] duration-250 hover:bg-[#d6eee2] hover:text-forest hover:shadow-[0_5px_16px_-4px_#184a4170] focus-visible:bg-[#d6eee2] focus-visible:text-forest focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-jade active:bg-[#a9dfc9] active:text-forest motion-safe:active:scale-[.96] motion-reduce:transition-none sm:gap-3 sm:pl-4 lg:min-h-11 lg:text-[13px]">
+            <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-2/3 -z-10 w-1/2 -skew-x-18 bg-linear-to-r from-transparent via-white/75 to-transparent motion-safe:transition-transform motion-safe:duration-550 motion-safe:group-hover/quote:translate-x-[350%]" />
+            Get a quote
+            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-white/15 text-[#e4f7ef] transition-colors group-hover/quote:bg-forest group-hover/quote:text-white group-focus-visible/quote:bg-forest group-focus-visible/quote:text-white group-active/quote:bg-forest group-active/quote:text-white lg:size-7">
+              <ArrowUpRight aria-hidden="true" className="size-3.5 transition-transform motion-safe:group-hover/quote:translate-x-px motion-safe:group-hover/quote:-translate-y-px lg:size-4" strokeWidth={1.75} />
+            </span>
+          </button>
+          <MobileNavigation onQuote={openQuote} />
         </div>
       </div>
+      <QuoteDialog dialogRef={quoteDialog} />
     </header>
   );
 }

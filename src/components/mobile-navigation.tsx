@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, BookOpen, ChevronRight, Fingerprint, Fence, House, Layers3, Menu, Phone, ScanLine, ShieldCheck, Warehouse, X, type LucideIcon } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { quoteDialogId } from "./quote-dialog";
 import { aboutLinks, contact, productGroups, solutions } from "./site-content";
 
 type ProductGroup = (typeof productGroups)[number];
@@ -40,7 +41,7 @@ function RowContent({ label, icon: Icon, nested }: { label: string; icon?: Lucid
   );
 }
 
-export function MobileNavigation() {
+export function MobileNavigation({ onQuote }: { onQuote: () => void }) {
   const [open, setOpen] = useState(false);
   const [view, setView] = useState(initialView);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -170,12 +171,12 @@ export function MobileNavigation() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2.5 border-t border-forest/15 bg-[#edf2e8] px-5 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:px-7">
-            <a href="#contact" onClick={closeDrawer} className="group/quote flex min-h-12 flex-1 items-center justify-between gap-2 rounded-full bg-forest py-1.5 pr-1.5 pl-4 text-sm font-semibold text-white shadow-[0_6px_15px_-8px_#184a4180] transition-colors hover:bg-[#286258] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest">
+            <button type="button" aria-haspopup="dialog" aria-controls={quoteDialogId} onClick={() => { closeDrawer(); onQuote(); }} className="group/quote flex min-h-12 flex-1 cursor-pointer items-center justify-between gap-2 rounded-full bg-forest py-1.5 pr-1.5 pl-4 text-sm font-semibold text-white shadow-[0_6px_15px_-8px_#184a4180] transition-colors hover:bg-[#286258] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest">
               Get a quote
               <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-forest">
                 <ArrowUpRight aria-hidden="true" className="size-4 transition-transform motion-safe:group-hover/quote:translate-x-0.5 motion-safe:group-hover/quote:-translate-y-0.5" strokeWidth={1.65} />
               </span>
-            </a>
+            </button>
             <a href={contact.phoneHref} aria-label={`Call HCS Solutions at ${contact.phone}`} onClick={closeDrawer} className="grid size-12 shrink-0 place-items-center rounded-full border border-forest/25 text-forest transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest">
               <Phone aria-hidden="true" className="size-[17px]" strokeWidth={1.65} />
             </a>
